@@ -181,9 +181,11 @@ p {
 }
 
 .glitch .text h2 {
-  margin: .4em 0 0;
+  margin: .8em 0 0;
   font-weight: normal;
   text-transform: uppercase;
+  letter-spacing: 1px;
+  scale: .8;
 }
 
 .glitch span:nth-child(2){
@@ -270,7 +272,7 @@ dfn::before {
   top: 100%;
   padding: .75em;}
 
-.margin-med {margin: 13em 0;}
+.margin-med {margin: 12em 0;}
 .margin-top {margin: 4em 0 0;}
 .margin-tight {
     margin: 5em 12em;
@@ -290,6 +292,30 @@ dfn::before {
 
 .card-image {position: relative;transform: scale(1);}
 .card-image:hover {transform: scale(1.05);}
+.card-image.locked,
+.card-image.locked:hover {
+  cursor: not-allowed;
+  transform: none;
+}
+.lock-icon {
+  position: absolute;
+  z-index: 1;
+  top: .5em;
+  left: .5em;
+  display: grid;
+  place-items: center;
+  width: 2em;
+  height: 2em;
+  color: var(--heading-color);
+  background: rgba(15, 16, 18, .8);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.lock-icon svg {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
 
 .image {
   position: relative;
@@ -298,41 +324,12 @@ dfn::before {
   -o-object-fit: fill;
   object-fit: fill;
 }
+.card-image .image {
+  border-radius: 24px;
+}
 
 a > h3 {color: var(--magenta);}
 a:hover > h3 {color: var(--blue);}
-
-/*MASKS*/
-.mask-1 {
-  -webkit-mask-image: url(img/masks/mask-1.svg);
-  mask-image: url(img/masks/mask-1.svg);
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;  
-}
-.mask-2 {
-  -webkit-mask-image: url(img/masks/mask-2.svg);
-  mask-image: url(img/masks/mask-2.svg);
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;  
-}
-.mask-3 {
-  -webkit-mask-image: url(img/masks/mask-3.svg);
-  mask-image: url(img/masks/mask-3.svg);
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;  
-}
-.mask-4 {
-  -webkit-mask-image: url(img/masks/mask-4.svg);
-  mask-image: url(img/masks/mask-4.svg);
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;  
-}
-.mask-5 {
-  -webkit-mask-image: url(img/masks/mask-5.svg);
-  mask-image: url(img/masks/mask-5.svg);
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;  
-}
 
 .item img,.item video {width: 100%; display: block; border-radius: 3px;}
 
@@ -564,35 +561,59 @@ footer {
 
 <!--MAIN GRID-->
 <main class="card col-2">
-    <div class="card-image mask-1"><a href="/a-little-late/">
-        <img src="../../img/card_lilly.jpg" class="image" width="800" height="450" alt="A Little Late with Lilly Singh"/>
-        </a>
+    <div class="card-image locked">
+        <video autoplay loop muted playsinline src="../../img/card_2025wrapped.mp4" class="image" alt="2025 Spotify Wrapped Product Experience (in progress; not yet available)"></video>
+        <span class="lock-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2ZM9 6a3 3 0 0 1 6 0v2H9Zm9 14H6V10h12Zm-6-2a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/>
+            </svg>
+        </span>
     </div>
-    <div class="card-image mask-2"><a href="/play/">
-        <video autoplay loop muted playsinline src="../../img/card_misc.mp4" class="image" alt="Experiments with motion and illustration"></video>
-        </a>
+    <div class="card-image locked">
+        <img src="../../img/card_wrappedtradingcards.jpg" class="image" width="800" height="450" loading="lazy" alt="2026 Spotify Wrapped Trading Cards (in progress; not yet available)"/>
+        <span class="lock-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2ZM9 6a3 3 0 0 1 6 0v2H9Zm9 14H6V10h12Zm-6-2a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/>
+            </svg>
+        </span>
     </div>
-    <div class="card-image mask-3"><a href="/ar/">
-        <video autoplay loop muted playsinline src="../../img/card_ar.mp4" class="image" alt="Augmented reality lenses for Instagram"></video>
-        </a>
-    </div>
-    <div class="card-image mask-4"><a href="/nbc-parody-art/">
-        <img src="../../img/card_parody.jpg" class="image" width="800" height="450" loading="lazy" alt="NBC Parody Art"/>
-        </a>
-    </div>
-    <div class="card-image mask-5"><a href="/3D/">
-        <img src="../../img/card_3d.jpg" class="image" width="800" height="450" loading="lazy" alt="3D Experiments" />
-        </a>
-    </div>
-    <div class="card-image mask-2"><a href="/snl/">
+    <div class="card-image"><a href="/snl/">
         <video autoplay loop muted playsinline src="../../img/card_snl.mp4" class="image" alt="Saturday Night Live social graphics and art direction"></video>
         </a>
     </div>
-    <div class="card-image mask-1"><a href="/late-night/">
-        <img src="../../img/card_lnsm.jpg" class="image" width="800" height="450" loading="lazy" alt="Late Night with Seth Meyers digital identity 2020"/>
+        <div class="card-image locked">
+        <img src="../../img/card_wrappedparty.jpg" class="image" width="800" height="450" loading="lazy" alt="2026 Spotify Wrapped Party Product Experience (in progress; not yet available)"/>
+        <span class="lock-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2ZM9 6a3 3 0 0 1 6 0v2H9Zm9 14H6V10h12Zm-6-2a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/>
+            </svg>
+        </span>
+    </div>
+    <div class="card-image"><a href="/a-little-late/">
+        <img src="../../img/card_lilly.jpg" class="image" width="800" height="450" alt="A Little Late with Lilly Singh"/>
         </a>
     </div>
-    <div class="card-image mask-5"><a href="/stories/">
+    <div class="card-image"><a href="/play/">
+        <video autoplay loop muted playsinline src="../../img/card_misc.mp4" class="image" alt="Experiments with motion and illustration"></video>
+        </a>
+    </div>
+    <div class="card-image"><a href="/ar/">
+        <video autoplay loop muted playsinline src="../../img/card_ar.mp4" class="image" alt="Augmented reality lenses for Instagram"></video>
+        </a>
+    </div>
+    <div class="card-image"><a href="/nbc-parody-art/">
+        <img src="../../img/card_parody.jpg" class="image" width="800" height="450" loading="lazy" alt="NBC Parody Art"/>
+        </a>
+    </div>
+    <div class="card-image locked">
+        <img src="../../img/card_lnsm.jpg" class="image" width="800" height="450" loading="lazy" alt="Late Night with Seth Meyers digital identity 2020 (in progress; not yet available)"/>
+        <span class="lock-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2ZM9 6a3 3 0 0 1 6 0v2H9Zm9 14H6V10h12Zm-6-2a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/>
+            </svg>
+        </span>
+    </div>
+    <div class="card-image"><a href="/stories/">
         <img src="../../img/card_stories.jpg" class="image" width="800" height="450" loading="lazy" alt="NBC Instagram Stories"/>
         </a>
     </div>
