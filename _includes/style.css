@@ -164,9 +164,11 @@ p {
 }
 
 .glitch .text h2 {
-  margin: .4em 0 0;
+  margin: .8em 0 0;
   font-weight: normal;
   text-transform: uppercase;
+  letter-spacing: 1px;
+  scale: .8;
 }
 
 .glitch span:nth-child(2){
@@ -253,7 +255,7 @@ dfn::before {
   top: 100%;
   padding: .75em;}
 
-.margin-med {margin: 13em 0;}
+.margin-med {margin: 12em 0;}
 .margin-top {margin: 4em 0 0;}
 .margin-tight {
     margin: 5em 12em;
@@ -273,6 +275,30 @@ dfn::before {
 
 .card-image {position: relative;transform: scale(1);}
 .card-image:hover {transform: scale(1.05);}
+.card-image.locked,
+.card-image.locked:hover {
+  cursor: not-allowed;
+  transform: none;
+}
+.lock-icon {
+  position: absolute;
+  z-index: 1;
+  top: .5em;
+  left: .5em;
+  display: grid;
+  place-items: center;
+  width: 2em;
+  height: 2em;
+  color: var(--heading-color);
+  background: rgba(15, 16, 18, .8);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.lock-icon svg {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
 
 .image {
   position: relative;
@@ -281,41 +307,12 @@ dfn::before {
   -o-object-fit: fill;
   object-fit: fill;
 }
+.card-image .image {
+  border-radius: 24px;
+}
 
 a > h3 {color: var(--magenta);}
 a:hover > h3 {color: var(--blue);}
-
-/*MASKS*/
-.mask-1 {
-  -webkit-mask-image: url(img/masks/mask-1.svg);
-  mask-image: url(img/masks/mask-1.svg);
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;  
-}
-.mask-2 {
-  -webkit-mask-image: url(img/masks/mask-2.svg);
-  mask-image: url(img/masks/mask-2.svg);
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;  
-}
-.mask-3 {
-  -webkit-mask-image: url(img/masks/mask-3.svg);
-  mask-image: url(img/masks/mask-3.svg);
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;  
-}
-.mask-4 {
-  -webkit-mask-image: url(img/masks/mask-4.svg);
-  mask-image: url(img/masks/mask-4.svg);
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;  
-}
-.mask-5 {
-  -webkit-mask-image: url(img/masks/mask-5.svg);
-  mask-image: url(img/masks/mask-5.svg);
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;  
-}
 
 .item img,.item video {width: 100%; display: block; border-radius: 3px;}
 
